@@ -2,7 +2,9 @@
 window.initializeIndustries?.();
 const applyText=(el,text)=>{el.replaceChildren();String(text).split('\n').forEach((line,i)=>{if(i)el.append(document.createElement('br'));el.append(document.createTextNode(line))})};
 const path=location.pathname.endsWith('/')?location.pathname:location.pathname+'/';
-let data={page:{},brand:{}};try{const r=await fetch('/api/cms?path='+encodeURIComponent(path));if(r.ok)data=await r.json();}catch(e){console.warn('CMS unavailable',e)}
+let data={page:{},brand:{}};
+// Static builds (build_gh_pages.py marks <html data-static="1">) have no CMS API, so they skip the request.
+if(document.documentElement.dataset.static!=='1'){try{const r=await fetch('/api/cms?path='+encodeURIComponent(path));if(r.ok)data=await r.json();}catch(e){console.warn('CMS unavailable',e)}}
 if(data.page.hidden){document.body.replaceChildren(Object.assign(document.createElement('h1'),{textContent:'Page unpublished'}));return}
 for(const rule of data.shared||[]){document.querySelectorAll('.header [data-cms-id],.footer [data-cms-id],.foot [data-cms-id]').forEach(el=>{if(el.tagName===rule.tag&&el.textContent===rule.match){el.textContent=rule.value.text;if(rule.value.href!==undefined)el.setAttribute('href',rule.value.href)}})}
 for(const [id,value]of Object.entries(data.page.elements||{})){for(const el of document.querySelectorAll('[data-cms-id="'+CSS.escape(id)+'"]')){if(['IMG','VIDEO'].includes(el.tagName)){if(value.src){if(el.tagName==='VIDEO')el.poster=value.src;else{el.src=value.src;el.closest('picture')?.querySelectorAll('source').forEach(source=>source.srcset=value.src)}el.dataset.cmsOverride='true'}if(el.tagName==='IMG')el.alt=value.alt||'';else el.setAttribute('aria-label',value.alt||'Hero image');}else{if(value.text!==undefined)applyText(el,value.text);if(value.href!==undefined)el.setAttribute('href',value.href);}}}

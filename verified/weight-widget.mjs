@@ -46,6 +46,14 @@ for (const form of document.querySelectorAll('form.wc')) {
     each: form.querySelector('[data-out=each]'), perm: form.querySelector('[data-out=perm]'),
     formula: form.querySelector('[data-out=formula]'), msg: form.querySelector('[data-out=msg]')};
   const quote = form.querySelector('.wc-quote');
+  // HTML clean-ups can drop the empty formula/message paragraphs; recreate them so calc() never writes to null.
+  for (const [key, cls] of [['formula', 'wc-formula'], ['msg', 'wc-msg']]) {
+    if (out[key]) continue;
+    out[key] = Object.assign(document.createElement('p'), {className: cls});
+    out[key].dataset.out = key;
+    if (key === 'msg') out[key].setAttribute('role', 'alert');
+    if (quote) quote.before(out[key]); else form.append(out[key]);
+  }
   const defaults = JSON.parse(form.dataset.defaults || '{}');
   const shape = () => SHAPES[profile ? profile.value : form.dataset.shape];
 

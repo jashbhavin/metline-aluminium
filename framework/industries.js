@@ -1,4 +1,4 @@
-// Match the reference site's Swiper 4.0.5 setup and max-width breakpoints.
+// Industries slider (Swiper 4) with max-width breakpoints.
 window.initializeIndustries=function(){
  const container=document.querySelector('.m-f8314');
  if(!container||container.dataset.industriesInitialized||typeof Swiper==='undefined')return;

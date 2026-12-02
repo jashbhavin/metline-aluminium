@@ -27,7 +27,17 @@ $(document).ready(function () {
 
   $(".m-a7e6d").click(function (e) {
     $(".nav").slideToggle();
+    $(this).attr("aria-expanded", $(this).attr("aria-expanded") !== "true");
     e.stopPropagation();
+  });
+  // Keyboard use of the menu and search toggles (they are <div role="button">), Escape closes the menu.
+  $(".m-a7e6d, .m-1477c").on("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $(this).trigger("click"); }
+  });
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape" && $(".m-a7e6d").attr("aria-expanded") === "true") {
+      $(".nav").slideUp(); $(".m-a7e6d").attr("aria-expanded", "false").trigger("focus");
+    }
   });
 
   $(".nav ul li.has-sub > a").attr({
@@ -118,6 +128,10 @@ $(document).ready(function () {
           justLoaded = false;
           $(hoverElementId).find('.m-ae851>a').removeClass('m-d5b36');
           $(hoverElementId).find('.m-fc733').closest('.m-ae851').children('a').addClass('m-d5b36');
+          var hdr = document.querySelector('.header');
+          if (hdr) {
+            $(hoverElementId).css('top', Math.round(hdr.getBoundingClientRect().bottom + window.pageYOffset) + 'px');
+          }
           $(hoverElementId).show();
           setHoverStyles(true);
           $(this).children('a').css('color', '#1460aa');
@@ -140,6 +154,26 @@ $(document).ready(function () {
     handleHover('#m-86b38', '#m-b0b91');
     handleHover('#m-55c46', '#m-13a57');
     handleHover('#m-362c2', '#m-6db2e');
+
+    // Keyboard access to the desktop mega-menus (they open on hover only): focusing the menu item opens its
+    // panel, ArrowDown moves into it, Escape closes it, and focus leaving both item and panel closes it.
+    [['#m-8a881', '#m-aad90'], ['#m-86b38', '#m-b0b91'], ['#m-55c46', '#m-13a57'], ['#m-362c2', '#m-6db2e']].forEach(function (pair) {
+      var $panel = $(pair[0]), $item = $(pair[1]), $link = $item.children('a');
+      if (!$panel.length || !$item.length) return;
+      $link.attr({ 'aria-haspopup': 'true', 'aria-expanded': 'false' });
+      var open = function () { $item.trigger('mouseenter'); $link.attr('aria-expanded', 'true'); };
+      var close = function () { $item.trigger('mouseleave'); $panel.hide(); $link.attr('aria-expanded', 'false'); };
+      $link.on('focus', function () { if ($(window).width() > 1100) open(); });
+      $link.on('keydown', function (e) {
+        if (e.key === 'ArrowDown' && $(window).width() > 1100) { e.preventDefault(); open(); $panel.find('a:visible').first().trigger('focus'); }
+        if (e.key === 'Escape') { close(); }
+      });
+      $panel.on('keydown', function (e) { if (e.key === 'Escape') { close(); $link.trigger('focus'); } });
+      $item.add($panel).on('focusout', function (e) {
+        var to = e.relatedTarget;
+        if (!to || (!$item[0].contains(to) && !$panel[0].contains(to))) close();
+      });
+    });
 
     // Handle hover for panel elements
     $('.m-bb6cb').hover(
