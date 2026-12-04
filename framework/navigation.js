@@ -104,7 +104,7 @@ $(document).ready(function () {
 
 
 
-  if ($(document).width() >= 1200) {
+  if ($(window).width() > 1100) { // desktop mega-menus (the hamburger menu takes over at <= 1100px)
     var product_v = $('.nav>ul>li').attr('data-value');
     var justLoaded = true;
 
@@ -163,12 +163,13 @@ $(document).ready(function () {
       $link.attr({ 'aria-haspopup': 'true', 'aria-expanded': 'false' });
       var open = function () { $item.trigger('mouseenter'); $link.attr('aria-expanded', 'true'); };
       var close = function () { $item.trigger('mouseleave'); $panel.hide(); $link.attr('aria-expanded', 'false'); };
-      $link.on('focus', function () { if ($(window).width() > 1100) open(); });
+      var refocusing = false; // returning focus after Escape must not re-open the panel
+      $link.on('focus', function () { if ($(window).width() > 1100 && !refocusing) open(); });
       $link.on('keydown', function (e) {
         if (e.key === 'ArrowDown' && $(window).width() > 1100) { e.preventDefault(); open(); $panel.find('a:visible').first().trigger('focus'); }
         if (e.key === 'Escape') { close(); }
       });
-      $panel.on('keydown', function (e) { if (e.key === 'Escape') { close(); $link.trigger('focus'); } });
+      $panel.on('keydown', function (e) { if (e.key === 'Escape') { close(); refocusing = true; $link.trigger('focus'); refocusing = false; } });
       $item.add($panel).on('focusout', function (e) {
         var to = e.relatedTarget;
         if (!to || (!$item[0].contains(to) && !$panel[0].contains(to))) close();
@@ -219,7 +220,8 @@ $(document).ready(function () {
 
       }
     );
-    $('.m-ae851').hover(
+    // The Products panel has its own controller below (hover intent, three levels).
+    $('.m-bb6cb:not(.mm-products) .m-ae851').hover(
       function () {
         $(this).siblings('.m-ae851').children('a').removeClass('m-d5b36');
         $(this).children('a').addClass('m-d5b36');
@@ -285,6 +287,90 @@ $(document).ready(function () {
       $materials.slice(0, 4).hide();
     }
 
+    // ---- Products mega-menu: category rail -> subcategories -> grades (markup: scripts/catalogue_menu.py) ----
+    (function () {
+      var $pp = $('#m-8a881.mm-products');
+      if (!$pp.length) return;
+      var catTimer, subTimer, pointer = 'mouse', INTENT = 140;
+
+      function activateSub($sub) {
+        clearTimeout(subTimer);
+        $sub.addClass('mm-sub-on').children('.mm-sub-a').attr('aria-expanded', 'true');
+        $sub.siblings('.mm-sub').removeClass('mm-sub-on').children('.mm-sub-a').attr('aria-expanded', 'false');
+      }
+      function activateCat($li) {
+        clearTimeout(catTimer);
+        $li.siblings('.m-ae851').children('a').removeClass('m-d5b36').attr('aria-expanded', 'false');
+        $li.children('a').addClass('m-d5b36').attr('aria-expanded', 'true');
+        $pp.find('.m-ae851>ul').css('display', 'none');
+        $li.children('ul').css('display', 'block');
+        $pp.toggleClass('mm-l3-open', $li.hasClass('mm-has-sub'));
+      }
+      function reset() {
+        $pp.find('.mm-l2').each(function () { activateSub($(this).children('.mm-sub').first()); });
+        activateCat($pp.find('.m-ae851').first());
+      }
+      $pp.find('.m-ae851>a').attr('aria-expanded', 'false');
+      reset();
+      $('#m-aad90').on('mouseenter', reset);
+
+      // Hover intent: a short pause before switching, so a diagonal move towards the next column
+      // does not flip the menu to whatever row the pointer crosses on the way.
+      $pp.on('mouseenter', '.m-ae851', function () {
+        var $li = $(this);
+        clearTimeout(catTimer);
+        if (!$li.children('a').hasClass('m-d5b36')) catTimer = setTimeout(function () { activateCat($li); }, INTENT);
+      });
+      $pp.on('mouseenter', '.mm-sub', function () {
+        var $sub = $(this);
+        clearTimeout(subTimer);
+        if (!$sub.hasClass('mm-sub-on')) subTimer = setTimeout(function () { activateSub($sub); }, INTENT);
+      });
+      $pp.on('mouseleave', function () { clearTimeout(catTimer); clearTimeout(subTimer); });
+
+      // Touch on a large screen: the first tap opens a category/subcategory, a second tap follows its link.
+      // State is read at press time: the press itself focuses the link, and focus opens it before the click.
+      var wasOpen = false;
+      function press(e, type) {
+        pointer = type;
+        var $t = $(e.target), $sub = $t.closest('.mm-sub-a');
+        wasOpen = $sub.length ? $sub.parent().hasClass('mm-sub-on') : $t.closest('.m-ae851>a').hasClass('m-d5b36');
+      }
+      $pp.on('pointerdown', function (e) { press(e, (e.originalEvent && e.originalEvent.pointerType) || 'mouse'); });
+      if ($pp[0].addEventListener) $pp[0].addEventListener('touchstart', function (e) { press(e, 'touch'); }, { passive: true });
+      $pp.on('click', '.m-ae851>a', function (e) {
+        if (pointer !== 'mouse' && !wasOpen) { e.preventDefault(); activateCat($(this).parent()); }
+        pointer = 'mouse';
+      });
+      $pp.on('click', '.mm-sub-a', function (e) {
+        if (this.tagName === 'BUTTON' || (pointer !== 'mouse' && !wasOpen)) { e.preventDefault(); activateSub($(this).parent()); }
+        pointer = 'mouse';
+      });
+
+      // Keyboard: focus opens a level; arrows move within a column (Up/Down) and between columns (Left/Right).
+      $pp.on('focusin', '.m-ae851>a', function () { activateCat($(this).parent()); });
+      $pp.on('focusin', '.mm-sub-a', function () { activateSub($(this).parent()); });
+      function column(el) {
+        var $el = $(el), $l3 = $el.closest('.mm-l3');
+        if ($l3.length) return $l3.find('a');
+        if ($el.parent().hasClass('m-ae851')) return $pp.find('.m-ae851>a');
+        return $el.closest('.m-ae851>ul').children('li').children('a, .mm-sub-a');
+      }
+      $pp.on('keydown', 'a, .mm-sub-a', function (e) {
+        var k = e.key, $col = column(this), i = $col.index(this), $t = $();
+        if (k === 'ArrowDown' || k === 'ArrowUp') $t = $col.eq((i + (k === 'ArrowDown' ? 1 : -1) + $col.length) % $col.length);
+        else if (k === 'ArrowRight') {
+          if ($(this).parent().hasClass('m-ae851')) $t = $(this).next('ul').children('li').children('a, .mm-sub-a').first();
+          else if ($(this).hasClass('mm-sub-a')) $t = $(this).next('.mm-l3').find('a').first();
+        } else if (k === 'ArrowLeft') {
+          var $l3 = $(this).closest('.mm-l3');
+          $t = $l3.length ? $l3.prev('.mm-sub-a') : $(this).closest('.m-ae851').children('a');
+          if ($t[0] === this) $t = $();
+        }
+        if ($t.length) { e.preventDefault(); $t.trigger('focus'); }
+      });
+    })();
+
     $('#m-b0b91').on('mouseenter', function () {
       updateKnowledgeFeatured($('#m-86b38 .m-fc733').closest('.m-ae851'));
     });
@@ -311,5 +397,91 @@ $(document).ready(function () {
 
 
   }
+
+  // ---- Mobile / tablet Products accordion (<=1100px), built from the desktop panel's links so both share one
+  // source (scripts/catalogue_menu.py). Every level is a <button aria-expanded>; only grade/page rows are links,
+  // so expanding never navigates. One branch per level stays open to keep the list short.
+  (function () {
+    var $host = $('#m-aad90'), $panel = $('#m-8a881.mm-products');
+    if (!$host.length || !$panel.length || $host.children('.mm-m-list').length) return;
+    var n = 0, MOBILE = function () { return window.innerWidth <= 1100; };
+
+    function list(level, items) {
+      var $ul = $('<ul class="mm-m-list" hidden></ul>').addClass('mm-m-lv' + level).attr('id', 'mm-m-' + (n++));
+      $.each(items, function (_, it) { $ul.append(it); });
+      return $ul;
+    }
+    function link(text, href, cls) {
+      return $('<li></li>').append($('<a class="mm-m-link"></a>').addClass(cls || '').attr('href', href).text(text));
+    }
+    function branch(text, level, items) {
+      var $ul = list(level, items);
+      var $b = $('<button type="button" class="mm-m-btn" aria-expanded="false"></button>').attr('aria-controls', $ul.attr('id')).text(text);
+      return $('<li class="mm-m-has"></li>').append($b, $ul);
+    }
+    var cats = [link('All products', $host.children('a').attr('href') || '/products/', 'mm-m-all')];
+    $panel.find('.m-ae851').each(function () {
+      var $a = $(this).children('a'), name = $.trim($a.text()), items = [link('View all ' + name, $a.attr('href'), 'mm-m-all')];
+      $(this).children('ul').children('li').each(function () {
+        var $li = $(this);
+        if ($li.hasClass('mm-sub')) {
+          var $h = $li.children('.mm-sub-a'), sub = $.trim($h.find('.mm-sub-t').text()), kids = [];
+          if ($h.attr('href')) kids.push(link('View all ' + sub, $h.attr('href'), 'mm-m-all'));
+          $li.children('.mm-l3').children('.m-8d20a:not(.mm-viewall)').each(function () {
+            var $g = $(this).children('a'); kids.push(link($.trim($g.text()), $g.attr('href')));
+          });
+          items.push(branch(sub, 3, kids));
+        } else if ($li.hasClass('m-8d20a') && !$li.hasClass('mm-viewall')) {
+          var $g = $li.children('a'); items.push(link($.trim($g.text()), $g.attr('href')));
+        }
+      });
+      cats.push(items.length > 1 ? branch(name, 2, items) : link(name, $a.attr('href')));
+    });
+    var $root = list(1, cats).attr('id', 'mm-m-root');
+    var $top = $host.children('a');
+    $host.addClass('mm-m-host').append($root);
+
+    function setOpen($btn, $ul, open) {
+      $btn.attr('aria-expanded', open ? 'true' : 'false');
+      $ul.prop('hidden', !open);
+      if (!open) $ul.find('.mm-m-btn[aria-expanded="true"]').each(function () { setOpen($(this), $('#' + $(this).attr('aria-controls')), false); });
+    }
+    function setRoot(open) {
+      setOpen($top, $root, open);
+      $host.toggleClass('mm-m-open', open);
+      $('.nav').toggleClass('mm-m-wide', open);
+    }
+    function syncTop() {
+      if (MOBILE()) $top.attr({ 'aria-controls': 'mm-m-root', 'aria-expanded': $host.hasClass('mm-m-open') ? 'true' : 'false' });
+      else { setRoot(false); }
+    }
+    syncTop();
+    $(window).on('resize', syncTop);
+
+    $top.on('click', function (e) {
+      if (!MOBILE()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setRoot(!$host.hasClass('mm-m-open'));
+    });
+    $root.on('click', '.mm-m-btn', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var $b = $(this), open = $b.attr('aria-expanded') !== 'true';
+      $b.parent().siblings('.mm-m-has').children('.mm-m-btn[aria-expanded="true"]').each(function () {
+        setOpen($(this), $(this).next('ul'), false);
+      });
+      setOpen($b, $b.next('ul'), open);
+      if (open && this.scrollIntoView) this.scrollIntoView({ block: 'nearest' });
+    });
+    // Escape inside the accordion closes the innermost open level and returns focus to its toggle.
+    $root.on('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var $ul = $(e.target).closest('ul.mm-m-list'), $b = $ul.is($root) ? $top : $ul.prev('.mm-m-btn');
+      if ($ul.is($root)) setRoot(false); else setOpen($b, $ul, false);
+      $b.trigger('focus');
+      e.stopPropagation();
+    });
+  })();
 
 });

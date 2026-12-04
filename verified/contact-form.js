@@ -4,6 +4,8 @@
 (()=>{const form=document.getElementById('m-2637b');if(!form)return;
 const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.className='m-81bd4';form.querySelector('.m-d34c0')?.appendChild(status);
 const button=form.querySelector('[type=submit]');
+// Product pages link here as /contact/#product=<name>; prefill the product field (a fragment, so no extra crawlable URLs).
+try{const h=new URLSearchParams(location.hash.slice(1)),p=(h.get('product')||'').slice(0,200);if(p&&form.elements.proname&&!form.elements.proname.value)form.elements.proname.value=p}catch{}
 const push=(event,extra)=>{if(window.dataLayer)window.dataLayer.push({event,form:'contact',...extra})};
 form.addEventListener('submit',async e=>{e.preventDefault();if(button?.disabled)return;
 const v=id=>(form.elements[id]?.value||'').trim();

@@ -1,4 +1,6 @@
-const form=document.querySelector('#enquiry');form.elements.product.value=new URLSearchParams(location.search).get('product')||'';
+const form=document.querySelector('#enquiry');
+// Prefill from ?product= (legacy) or from the #product=&alloy=&temper=&standard= fragment used by product pages.
+{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));for(const k of ['product','alloy','temper','standard']){const v=(h.get(k)||q.get(k)||'').slice(0,200);if(v&&form.elements[k])form.elements[k].value=v}}
 const build=()=>{const labels={product:'Product',alloy:'Alloy',temper:'Temper',dimensions:'Dimensions',quantity:'Quantity',standard:'Standard / edition',finish:'Finish',inspection:'Inspection',drawing:'Drawing revision'};const lines=['ALUMINIUM MATERIAL ENQUIRY',''];for(const [id,label] of Object.entries(labels))lines.push(`${label}: ${form.elements[id].value||'To be confirmed'}`);lines.push('', 'Notes: '+document.querySelector('#notes').value,'','Metline to confirm availability, lead time and price.');return lines};
 form.addEventListener('submit',e=>{e.preventDefault();const lines=build();const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='aluminium-material-enquiry.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.querySelector('#enquiry-status').textContent='Specification downloaded. Email it, with any drawings, to sales@metline.in.';});
 

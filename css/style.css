@@ -15939,7 +15939,7 @@ a {
 	font-family: 'Hind-Medium';
 }
 
-@media screen and (min-width: 1200px) and (max-width: 1399px) {
+@media screen and (min-width: 1101px) and (max-width: 1399px) {
 	.m-bb6cb>div {
 		width: 92%;
 	}
@@ -15949,7 +15949,7 @@ a {
 	}
 }
 
-@media screen and (max-width: 1199px) {
+@media screen and (max-width: 1100px) {
 	.m-bb6cb {
 		display: none !important;
 	}
@@ -20544,6 +20544,70 @@ a.m-73498.m-38e2d:hover>p {
 .mm-products .mm-viewall>a{padding-left:12px}
 .m-bb6cb.mm-products .m-ae851>ul>.m-9e5c5+.m-8d20a.mm-viewall{display:block;width:calc(100% - 10px)}
 
+/* Product mega-menu, level 3 (2026-12-04): category -> subcategory (column 2) -> grades (column 3).
+   Markup from scripts/catalogue_menu.py; state from framework/navigation.js (mm-sub-on, mm-l3-open). */
+.mm-products .m-ae851.mm-has-sub>a::after{content:"";margin-left:auto;width:7px;height:7px;border-top:2px solid rgba(219,230,243,.55);border-right:2px solid rgba(219,230,243,.55);transform:rotate(45deg)}
+.mm-products .m-ae851.mm-has-sub>a.m-d5b36::after,.mm-products .m-ae851.mm-has-sub:hover>a::after{border-color:#1557a8}
+.mm-products .m-ae851>ul.mm-l2{overflow:visible}
+.mm-products .mm-sub{display:block;margin:0 10px 3px 0;list-style:none}
+.mm-products .mm-sub-a{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:40px;margin:0;padding:8px 34px 8px 14px;border:0;border-radius:10px;background:transparent;font:inherit;text-align:left;color:#1b2b40;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease}
+.mm-products .mm-sub-a::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-top:2px solid #9fb1c6;border-right:2px solid #9fb1c6;transform:translateY(-50%) rotate(45deg)}
+.mm-products .mm-sub-t{flex:0 0 auto;font-family:'Hind-Medium';font-size:15px;line-height:1.3;color:#0f2a4a}
+.mm-products .mm-sub-h{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:right;font-family:Hind;font-size:12.5px;line-height:1.3;color:#5d6f84}
+.mm-products .mm-sub-n{flex:0 0 auto;margin-left:auto;padding:1px 8px;border-radius:999px;background:#e3ebf5;font-family:Hind;font-size:12px;line-height:1.5;color:#33475e;white-space:nowrap}
+.mm-products .mm-sub-h+.mm-sub-n{margin-left:0}
+.mm-products .mm-sub-a:hover,.mm-products .mm-sub-on>.mm-sub-a{background:#ffffff;box-shadow:0 2px 8px rgba(15,42,74,.08)}
+.mm-products .mm-sub-on>.mm-sub-a{box-shadow:inset 3px 0 0 #1557a8,0 2px 8px rgba(15,42,74,.08)}
+.mm-products .mm-sub-on>.mm-sub-a .mm-sub-t{color:#1557a8}
+.mm-products .mm-sub-on>.mm-sub-a::after,.mm-products .mm-sub-a:hover::after{border-color:#1557a8}
+.mm-products .mm-sub-a:focus-visible,.mm-products .m-8d20a>a:focus-visible,.mm-products .m-ae851>a:focus-visible{outline:2px solid #1557a8;outline-offset:2px}
+.m-bb6cb.mm-products .m-ae851>ul.mm-l2>.mm-direct{display:block;width:calc(100% - 10px);margin-top:6px}
+.mm-products .mm-l3{display:none;position:absolute;top:0;bottom:0;left:100%;width:calc(78% - 24px);margin:0;padding:8px 6px 0 28px;border-left:1px solid #d6dfea;overflow-y:auto;overscroll-behavior:contain;list-style:none}
+.mm-products .mm-sub-on>.mm-l3{display:block}
+.mm-products .mm-l3>.m-9e5c5{display:block;margin:0 0 12px;font-family:Hind;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1557a8}
+.m-bb6cb.mm-products .mm-l3>.m-8d20a{display:inline-block;width:calc(50% - 10px);margin:0 6px 4px 0;vertical-align:top;border:0}
+.m-bb6cb.mm-products .mm-l3>.m-8d20a.mm-viewall{display:block;width:calc(100% - 10px)}
+.mm-products.mm-l3-open .m-3c994{visibility:hidden}
+.m-bb6cb.mm-products .mm-l3.mm-l3-3col>.m-8d20a:not(.mm-viewall){width:calc(33.333% - 8px);margin-right:4px}
+/* when a category has product types, column 2 narrows and the grade column widens (same left edges) */
+.mm-products .m-ae851>ul.mm-l2{width:33%}
+.mm-products .mm-l2 .mm-l3{width:calc(121.2% - 24px)}
+.m-bb6cb.mm-products .mm-l3.mm-l3-3col>.m-8d20a>a{padding-top:7px;padding-bottom:7px}
+/* 1101-1199px: the desktop nav is shown, so the mega-menus open there too (2026-12-04) */
+@media screen and (min-width:1101px) and (max-width:1299px){.m-bb6cb.mm-products>div{width:97%;padding-left:12px;padding-right:12px}.mm-products .mm-l3{padding-left:18px}.m-bb6cb.mm-products .mm-l3>.m-8d20a>a{padding-left:16px;padding-right:4px;font-size:14px}.m-bb6cb.mm-products .mm-l3>.m-8d20a>a::before{left:5px}.m-bb6cb.mm-products .m-ae851>ul>.m-8d20a>a{font-size:14px}}
+@media screen and (min-width:1101px) and (max-width:1199px){.m-bb6cb{min-width:0}.m-bb6cb.mm-products .mm-l3.mm-l3-3col>.m-8d20a:not(.mm-viewall){width:calc(50% - 10px);margin-right:6px}}
+
+/* Mobile / tablet product accordion (built by framework/navigation.js from the panel above) */
+@media screen and (min-width:1101px){#m-aad90>.mm-m-list{display:none!important}}
+@media screen and (min-width:769px) and (max-width:1100px){.header .nav.mm-m-wide{width:min(380px,calc(100vw - 24px))}}
+@media screen and (max-width:768px){.nav.mm-m-wide{width:min(340px,calc(100vw - 32px))}#m-aad90.mm-m-host>a{padding-left:44px}}
+@media screen and (max-width:1100px){
+.nav ul li#m-aad90.mm-m-host{padding-left:0!important;padding-right:0!important}
+#m-aad90.mm-m-host>a{position:relative;padding-right:44px}
+#m-aad90.mm-m-host>a::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:2px solid #1460aa;border-bottom:2px solid #1460aa;transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+#m-aad90.mm-m-host.mm-m-open>a{color:#1460aa}
+#m-aad90.mm-m-host.mm-m-open>a::after{transform:translateY(-30%) rotate(-135deg)}
+.nav ul.mm-m-list{position:static;display:block;float:none;width:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#f5f7fa;overflow:visible;text-align:left}
+.nav ul.mm-m-list::before{display:none}
+.nav ul.mm-m-list[hidden]{display:none}
+#m-aad90>ul.mm-m-list{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;border-top:1px solid rgba(0,27,52,.08)}
+.nav ul.mm-m-list.mm-m-lv2{background:#eaf0f7}
+.nav ul.mm-m-list.mm-m-lv3{background:#ffffff}
+.header .nav ul.mm-m-list li,.nav ul.mm-m-list li{float:none;display:block;width:100%;margin:0;padding:0!important;border-bottom:1px solid rgba(0,27,52,.07);text-align:left;line-height:normal}
+.nav ul.mm-m-list li:last-child{border-bottom:0}
+.nav ul.mm-m-list li::after,.nav ul.mm-m-list li::before{display:none}
+.nav ul.mm-m-list li a.mm-m-link,.nav ul.mm-m-list .mm-m-btn{position:relative;display:flex;align-items:center;width:100%;min-height:44px;margin:0;padding:11px 40px 11px 22px;border:0;background:none;font-family:Hind;font-size:15px!important;line-height:1.3;text-align:left;text-transform:none;color:#001b34;cursor:pointer;-webkit-tap-highlight-color:rgba(0,85,162,.08)}
+.nav ul.mm-m-lv2 li a.mm-m-link,.nav ul.mm-m-lv2 .mm-m-btn{padding-left:34px}
+.nav ul.mm-m-lv3 li a.mm-m-link{padding-left:46px;font-size:14.5px!important}
+.nav ul.mm-m-list .mm-m-btn{font-family:'Hind-Medium'}
+.nav ul.mm-m-list .mm-m-btn::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:2px solid #5d6f84;border-bottom:2px solid #5d6f84;transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+.nav ul.mm-m-list .mm-m-btn[aria-expanded="true"]{color:#1460aa}
+.nav ul.mm-m-list .mm-m-btn[aria-expanded="true"]::after{border-color:#1460aa;transform:translateY(-30%) rotate(-135deg)}
+.nav ul.mm-m-list li a.mm-m-all{color:#1460aa;font-family:'Hind-Medium'}
+.nav ul.mm-m-list li a.mm-m-link:hover,.nav ul.mm-m-list .mm-m-btn:hover{background:rgba(0,85,162,.06);color:#1460aa}
+.nav ul.mm-m-list a.mm-m-link:focus-visible,.nav ul.mm-m-list .mm-m-btn:focus-visible{outline:2px solid #1460aa;outline-offset:-2px}
+}
+
 /* Home: 17 product categories grid (2026-12) */
 .home-cats{padding:64px 0 56px;background:linear-gradient(180deg,#f3f6fa 0%,#ffffff 100%)}
 .home-cats .hc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
@@ -20591,3 +20655,13 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outlin
 .skip-link:focus { top: 8px; }
 /* Old fixed-width breadcrumb on the plain-layout pages (/stock-sizes/) made the page scroll sideways. */
 .wrap.nf > .crumb { position: static; width: auto; max-width: 100%; }
+/* Links inside body paragraphs must not rely on colour alone (link-in-text-block, WCAG 1.4.1). */
+.wrap > section > p > a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
+/* Weight-calculator density notes: #7a8794 was 3.7:1 on white. */
+.wc-dens small { color: #5d6975; }
+/* Breadcrumb steps wrapped in <li> (valid list markup): keep the original inline text flow. */
+.crumb > ol > li { display: inline; }
+/* Home hero H1: "One Aluminium Supplier." (nowrap) overflowed 360px screens. */
+@media screen and (max-width:380px) { .m-99be9 .m-37ce4 h1 { font-size: 27px; } }
+/* Skip-link target receives focus programmatically; no ring around the whole content area. */
+main[tabindex="-1"]:focus-visible, article[tabindex="-1"]:focus-visible { outline: none !important; }
