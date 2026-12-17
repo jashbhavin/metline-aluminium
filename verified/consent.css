@@ -1,0 +1,8 @@
+/* Cookie consent banner (verified/consent.js). Loaded only when the banner is shown. */
+.taf-cc{position:fixed;z-index:2147483000;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;background:#fff;color:#17222d;border:1px solid #dce2e8;border-radius:8px;box-shadow:0 8px 30px rgba(0,27,52,.18);padding:16px 18px;font:inherit;font-size:15px;line-height:1.5;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.taf-cc[hidden]{display:none}.taf-cc p{margin:0;flex:1 1 320px;color:#17222d;font-size:15px;line-height:1.5}.taf-cc strong{display:block;font-size:16px;margin-bottom:2px}
+.taf-cc a{color:#0055a2;text-decoration:underline}.taf-cc-status{display:block;margin-top:4px;color:#343434;font-size:14px}
+.taf-cc-actions{display:flex;gap:10px;flex:0 0 auto}.taf-cc button{font:inherit;font-size:15px;font-weight:600;min-width:112px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid #0055a2;background:#0055a2;color:#fff;cursor:pointer}
+.taf-cc button:hover{background:#004080;border-color:#004080}.taf-cc button:focus-visible{outline:3px solid #ffa508;outline-offset:2px}
+@media (max-width:560px){.taf-cc{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}.taf-cc-actions{width:100%}.taf-cc button{flex:1 1 0}}
+@media print{.taf-cc{display:none}}
