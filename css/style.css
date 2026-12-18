@@ -87,37 +87,10 @@ body {
 	/*font-display: swap;*/
 }
 
-@font-face {
-	font-family: 'Helvetica';
-	src: url("/fonts/Helvetica-Bold.woff2") format('woff2'), url("/fonts/Helvetica-Bold.Ttf") format('truetype');
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
-}
+@font-face{font-family:'Helvetica';src:url("/fonts/arimo-700-latin.woff2") format('woff2');font-weight:normal;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Helvetica';src:url("/fonts/arimo-700-latin-ext.woff2") format('woff2');font-weight:normal;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
-@font-face {
-	font-family: 'AgencyFB';
-	src: url("/fonts/AGENCYB.woff2") format('woff2'), url("/fonts/AGENCYB.TTF") format('truetype');
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
-}
 
-@font-face {
-	font-family: 'AgencyFB-Bold';
-	src: url("/fonts/AgencyFB-Bold.woff2") format('woff2'), url("/fonts/AgencyFB-Bold.ttf") format('truetype');
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
-}
 
-@font-face {
-	font-family: 'AGENCYR';
-	src: url("/fonts/AGENCYR.woff2") format('woff2'), url("/fonts/AGENCYR.TTF") format('truetype');
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
-}
 
 @font-face {
 	font-family: 'Vollkorn';
@@ -738,7 +711,7 @@ table {
 }
 
 .advantage .ag {
-	font-family: AgencyFB;
+	font-family:'Helvetica',Arial,sans-serif;
 	color: #001b34;
 }
 
@@ -1074,7 +1047,7 @@ width: 230px;
 	display: block;
 	color: #0055a2;
 	font-size: 30px;
-	font-family: 'AgencyFB';
+	font-family:'Helvetica',Arial,sans-serif;
 	line-height: 1.1;
 	margin: 44px 0;
 }
@@ -2419,7 +2392,7 @@ transform: rotate(255deg);
 	display: block;
 	color: #1460aa;
 	font-size: 50px;
-	font-family: 'AgencyFB';
+	font-family:'Helvetica',Arial,sans-serif;
 	line-height: 1.1;
 }
 
@@ -7411,7 +7384,7 @@ p video {
 
 .m-3bf21>h1 {
 	height: 46px;
-	font-family: 'AgencyFB-Bold';
+	font-family:'Helvetica',Arial,sans-serif;
 	font-size: 60px;
 	line-height: 48px;
 	letter-spacing: 0px;
